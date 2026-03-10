@@ -1,0 +1,24 @@
+metadata:
+  name: greeter
+  version: "1.0.0"
+  description: "Greeter module for monorepo testing"
+  tags: ["test", "greeter", "welcome"]
+
+permissions:
+  shell: true
+  http:
+    allow: []
+  git: false
+
+exports:
+  welcome:
+    desc: "Welcome someone"
+    params:
+      - name: name
+        type: string
+        required: false
+      - name: style
+        type: string
+        required: false
+        default: "formal"
+        enum: ["formal", "casual"]

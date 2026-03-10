@@ -1,0 +1,27 @@
+name: greeter-module
+desc: Advanced greeter module in monorepo
+
+defaults:
+  style: "formal"
+
+tasks:
+  welcome:
+    desc: Welcome someone with style
+    steps:
+      - name: do_welcome
+        func: shell
+        do: |
+          STYLE="{{ vars.style }}"
+          NAME="{{ vars.name | default "Guest" }}"
+          if [ "$STYLE" = "formal" ]; then
+            echo "Dear $NAME, welcome aboard! (greeter v1.0.0)"
+          else
+            echo "Hey $NAME! Welcome! (greeter v1.0.0)"
+          fi
+        outputs:
+          message: "{{ result.output }}"
+
+  main:
+    steps:
+      - name: run
+        task: welcome
