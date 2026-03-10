@@ -1,5 +1,5 @@
 name: hello-module
-desc: Hello world module in monorepo
+desc: Hello world module in monorepo (v1.1.0)
 
 defaults:
   prefix: "Hello"
@@ -10,9 +10,10 @@ tasks:
     steps:
       - name: say_hello
         func: shell
-        do: "echo '{{ vars.prefix }}, {{ vars.name | default \"World\" }}! (from monorepo hello v1.0.0)'"
+        do: "echo '{{ vars.prefix }}, {{ vars.name | default \"World\" }}! (from monorepo hello v1.1.0)'"
         outputs:
           message: "{{ result.output }}"
+          version: "1.1.0"
 
   main:
     steps:
